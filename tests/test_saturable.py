@@ -17,5 +17,5 @@ class SaturableHypothesisTests(unittest.TestCase):
 
     def test_invalid_parameters_are_rejected(self):
         for args in [(-0.1, 0.5, 100), (0.7, 1e-300, 100), (0.7, 0.5, True)]:
-            with self.assertRaises(ValueError):
+            with self.assertRaises((TypeError, ValueError)):
                 saturable_experiment(*args)

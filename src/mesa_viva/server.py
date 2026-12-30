@@ -26,7 +26,7 @@ STATIC_TYPES = {
 
 def _number(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a number")
+        raise TypeError(f"{name} must be a number")
     number = float(value)
     if not math.isfinite(number):
         raise ValueError(f"{name} must be finite")
@@ -150,7 +150,7 @@ def create_server(
             except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(str(exc)) from exc
 
-        def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
+        def do_GET(self) -> None:
             parsed = urlparse(self.path)
             path = unquote(parsed.path)
             if path == "/api/health":
@@ -173,10 +173,10 @@ def create_server(
                 return
             self._send(200, candidate.read_bytes(), content_type)
 
-        def do_HEAD(self) -> None:  # noqa: N802
+        def do_HEAD(self) -> None:
             self.do_GET()
 
-        def do_POST(self) -> None:  # noqa: N802
+        def do_POST(self) -> None:
             parsed = urlparse(self.path)
             if parsed.path != "/api/saturable/experiment":
                 self._json(404, {"error": "not found"})
@@ -194,11 +194,11 @@ def create_server(
             try:
                 payload = json.loads(self.rfile.read(length) or b"{}")
                 if not isinstance(payload, dict):
-                    raise ValueError("JSON object required")
+                    raise TypeError("JSON object required")
                 result = saturable_experiment(
                     payload.get("signal"), payload.get("k"), payload.get("amax")
                 )
-            except (json.JSONDecodeError, ValueError) as exc:
+            except (json.JSONDecodeError, TypeError, ValueError) as exc:
                 self._json(400, {"error": str(exc)})
                 return
             self._json(200, result)

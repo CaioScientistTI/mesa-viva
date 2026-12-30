@@ -20,7 +20,7 @@ class WorkbenchRepairTests(unittest.TestCase):
         )
         block = re.search(
             r'<script id="mesa-viva-data" type="application/json">(.*?)</script>',
-            html, re.S,
+            html, re.DOTALL,
         )
         self.assertIsNotNone(block)
         self.assertEqual(json.loads(block.group(1)), original)
@@ -54,7 +54,7 @@ class WorkbenchRepairTests(unittest.TestCase):
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         block = re.search(
             r'<script id="mesa-viva-saturable-reference" type="application/json">(.*?)</script>',
-            html, re.S,
+            html, re.DOTALL,
         )
         self.assertIsNotNone(block)
         e = json.loads(block.group(1))["experiment"]
