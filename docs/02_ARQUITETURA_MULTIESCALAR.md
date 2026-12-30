@@ -10,7 +10,7 @@ A hipótese proposta pelo autor — de que modelagens centradas exclusivamente e
 
 ### Mapa das 9 Escalas Biológicas e Estatuto Epistemológico Real na v1.0
 
-| Escala | Camada Biológica | Entidades / Mecanismos Verificados | Retroalimentações Bidirecionais Críticas | Estatuto na v1.0 | O que falta para previsão completa |
+| Escala | Camada Biológica | Entidades / Mecanismos Verificados | Hipóteses de acoplamento e evidências na literatura | Estatuto na v1.0 | O que falta para previsão completa |
 |---|---|---|---|---|---|
 | **L1** | Sinais físicos e mecânicos | Rigidez ECM (kPa), tensão de cisalhamento, integridade da lâmina basal, perfusão / O₂ | `L2 → L1` (FAPs alteram rigidez); `L1 → L3` (Piezo1/YAP-TAZ); `L7 → L1` (EC restaura O₂) | `hypothesis` | AFM/reometria + perfusão intravital pareadas à scRNA-seq (D0–D28) |
 | **L2** | Matriz extracelular e nicho estromal | `FAP_stem`, `FAP_remod`, `Col1a1/3a1`, Fibronectina, Tenascina-C, `Postn` | `L4 ↔ L2` (M1 TNF-α depura FAPs; M2 TGF-β expande FAPs); `L2 ↔ L3` (36% L-R FAP-MuSC em McKellar 2021) | `observed` (proxies celulares D0–D7) | Cross-linking (LOX), arquitetura fibrilar e área fibrótica > D7 |
@@ -18,7 +18,7 @@ A hipótese proposta pelo autor — de que modelagens centradas exclusivamente e
 | **L4** | Sinalização e comunicação intercelular | `Mdk→Ncl/Lrp1/Sdc4`, `Ccl7/Cxcl1/Cxcl5`, `Apln/Osm/Postn`, `TNF-α/IL-6/TGF-β/VEGF` | `L2 → L4 → L7` (FAP recruta monócitos); `L7 ↔ L4 ↔ L7` (EC ↔ MuSC via Apln/Osm/Postn) | `inferred` (acoplamentos ODE + L-R) | Secretoma intersticial quantitativo (ELISA/Olink) desacoplando mRNA de proteína bioativa |
 | **L5** | Epigenética e cromatina | ATAC-seq, `H3K27ac`, `p300/CBP`, `Smarca5`, metilação CpG, enhancers `Pax7/MyoD` | `L6 → L5 → L7` (`lncMREF` recruta Smarca5/p300); `L8 → L5` (`LMOD1` regula localização de `SIRT1`) | `hypothesis` | Multioma pareado (scRNA + scATAC na mesma célula) longitudinal D0–D14 |
 | **L6** | RNA não codificante e redes regulatórias | myomiRs (`miR-1/133/206`), `miR-29b`, `lncMREF`, `GPRC5D-AS1` | `L7 → L6 → L7` (MyoD → miR-206 ⊣ Pax7); `L6 → L2` (miR-29b ⊣ colágeno) | `hypothesis` | 10x Chromium 3' padrão não captura miRNAs maduros (~22 nt) e subamostra lncRNAs nucleares |
-| **L7** | Transcriptômica e estados celulares | `N`, `M`, `M1`, `M2`, `QSC`, `ASC`, `Mc`, `FAP_stem`, `FAP_remod`, `EC` | **Âncora empírica da v1.0** (154.616 células reais em 2 estudos independentes) | `observed` | Janela D10–D28 combinando snRNA-seq (mionúcleos) + scRNA-seq + Visium |
+| **L7** | Transcriptômica e estados celulares | `N`, `M`, `M1`, `M2`, `QSC`, `ASC`, `Mc`, `FAP_stem`, `FAP_remod`, `EC` | **Âncora empírica da v1.0** (154.616 células agregadas em 35 réplicas biológicas, 2 estudos independentes; não N de células) | `observed` | Janela D10–D28 combinando snRNA-seq (mionúcleos) + scRNA-seq + Visium |
 | **L8** | Abundância e atividade proteica | CyTOF (35 marcadores, D5 De Micheli), `LMOD1–SIRT1` (PMC13436964), fluxo Martinez 2010 | `L8 → L5` (`LMOD1–SIRT1`); validação proteica de `Sdc1–4` prevista por RNA | `derived` (âncora de fluxo) | Proteômica/fosfoproteômica espacial longitudinal in vivo (SMAD2/3, STAT3, AKT/mTOR) |
 | **L9** | Fenótipos funcionais | CSA da fibra, % fibrose histológica, densidade capilar, torque, JNM | `L9 → L1 → L3` (contração/reinervação retroalimenta mecanotransdução) | `hypothesis` (bloqueado na v1) | Séries pareadas de CSA, colágeno e força em D7, D14, D21 e D28 |
 
@@ -54,10 +54,10 @@ $$\Phi_{\text{FAP}\to\text{ASC}} = 1 + w_{\text{FAPmyo}} \frac{e_{\text{FAPr}}}{
 flowchart LR
     RAW["data/raw/S1_Data_AlGhazawi2025.xlsx\n(SHA-256 imutável, CC-BY 4.0)"] --> ING["mesa_viva.data.ingestion\nAuditoria forense + correção Mo/M & FACS\nDenominador biblioteca total (invariante)"]
     ING --> TRAIN["Coorte de Treino\nMcKellar 2021 (21 réplicas, 89.382 cél.)"]
-    ING --> TEST["Coorte de Validação Cega\nDe Micheli 2020 (ALL n=14 | NON-FACS n=9)"]
+    ING --> TEST["Coorte de Validação Externa Retrospectiva\nDe Micheli 2020 (ALL n=14 | NON-FACS n=9)"]
     TRAIN --> CAL["mesa_viva.validation.calibration\nMulti-start log-bounded + Bootstrap réplicas\n(NUNCA acessa De Micheli)"]
     CAL --> MODELS["Modelos Competidores\n1. Null D0 / Log-Quad / Interp Empírica\n2. Al-Ghazawi 9-est (Pub. & Refit)\n3. Mesa Viva 12-est Ablação (unidir)\n4. Mesa Viva 12-est Bidirecional"]
-    MODELS --> EVAL["mesa_viva.validation.pipeline\nValidação cega: NMAE, Log-RMSE, L1/JS\nCobertura 90% + Skill Score + PRCC"]
+    MODELS --> EVAL["mesa_viva.validation.pipeline\nAvaliação retrospectiva: NMAE, Log-RMSE, L1/JS\nCobertura 90% + Skill Score + PRCC"]
     TEST --> EVAL
     EVAL --> EXP["mesa_viva.export.bundle\nStar-Schema CSV + run_manifest.json (SHA-256)\n+ mesa_viva_workbench_data.json"]
     EXP --> WEB["web/index.html\nBancada Científica Interativa Offline\n(5 níveis epistemológicos + simulador RK4)"]

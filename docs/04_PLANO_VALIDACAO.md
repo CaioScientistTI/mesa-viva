@@ -1,6 +1,6 @@
 # 04 — Plano de Validação Experimental e Computacional (Fase C / Fase E)
 
-> **Princípio orientador:** *Abandonar qualquer falsa impressão de previsibilidade.* Um modelo mecanístico só merece credibilidade quando supera (ou expõe claramente onde falha frente a) baselines simples em dados de um estudo independente nunca vistos durante a calibração, com incerteza calibrada e sem vazamento de informação.
+> **Princípio orientador:** *Abandonar qualquer falsa impressão de previsibilidade.* Um modelo mecanístico só merece credibilidade quando supera (ou expõe claramente onde falha frente a) baselines simples em dados de um estudo independente nunca vistos durante a calibração, com avaliação explícita da cobertura e separação de ajuste e teste; calibração da incerteza é objetivo a demonstrar.
 
 ---
 
@@ -13,27 +13,27 @@ Todo artefato gerado pela Mesa Viva (CSVs star-schema, JSON do workbench, manife
 | `observed` | Contagens celulares brutas e proporções no simplex diretamente das tabelas scRNA-seq pós-QC | 89.382 cél. McKellar (2021); 65.234 cél. De Micheli (2020); recuperação de 59 cél. `Mo/M Monocytes` |
 | `derived` | Grandezas convertidas por ancoragem externa ou transformação matemática com premissas explícitas | Abundâncias em `células/mm³` ancoradas à citometria de fluxo de Martinez et al. (2010) em `M + M1 + M2` |
 | `inferred` | Parâmetros cinéticos calibrados, dispersão bootstrap (CV de identificabilidade) e coeficientes PRCC | 27 taxas cinéticas e pesos de acoplamento ajustados estritamente em McKellar |
-| `predicted` | Trajetórias fora da amostra e bandas preditivas de 50%/90% avaliadas cegamente em De Micheli | Erros NMAE, Log-RMSE, Simplex L1/JS e cobertura empírica de 90% em De Micheli `NON-FACS` e `ALL` |
+| `predicted` | Trajetórias fora da amostra e bandas preditivas de 50%/90% avaliadas retrospectivamente em De Micheli | Erros NMAE, Log-RMSE, Simplex L1/JS e cobertura empírica de 90% em De Micheli `NON-FACS` e `ALL` |
 | `hypothesis` | Regimes sem observação experimental integrada ou extrapolações mecanísticas *in silico* | Dias 8–28, CSA da fibra, fibrose histológica, rigidez L1, ATAC L5, ncRNA L6 e simulações da Aba 4 |
 
 ---
 
-## 2. Protocolo Zero-Leakage (Separação Estrita Treino vs. Teste Externo Cego)
+## 2. Protocolo Zero-Leakage (Separação Estrita Treino vs. Avaliação Externa Retrospectiva)
 
 1. **Coorte de Treino Única (`McKellar et al., 2021`, 21 réplicas, D0/D1/D2/D3.5/D5/D7):**
    - Toda estimação de parâmetros (`least_squares(..., method="trf", loss="soft_l1")`), regularização L2 nos pesos bidirecionais (`wFAPmyo`, `wECmyo`), escalas de normalização (`scales_7`, `scales_10`) e reamostragem bootstrap por réplica biológica ocorre **exclusivamente** sobre McKellar.
    - Os dados de De Micheli **nunca** são importados ou acessados por [`src/mesa_viva/validation/calibration.py`](../src/mesa_viva/validation/calibration.py).
-2. **Coorte de Validação Externa Cega (`De Micheli et al., 2020`, 14 réplicas, D0/D2/D5/D7):**
+2. **Coorte de Validação Externa Retrospectiva (`De Micheli et al., 2020`, 14 réplicas, D0/D2/D5/D7):**
    - Avaliada sob **duas estratificações obrigatórias** para isolar o viés técnico de *sorting* Calcein FACS provado por De Micheli et al. (2020, Fig. S2):
-     - **`blind_demicheli_non_facs` (`n=9`):** músculo total sem sorting (comparação biologicamente limpa).
+     - **`blind_demicheli_non_facs` (`n=9`):** músculo total sem sorting (subconjunto sem sorting; persistem diferenças entre estudos).
      - **`blind_demicheli_all` (`n=14`):** inclui as 5 réplicas FACS (estresse de robustez sob viés técnico).
    - Avaliada sob **dois regimes de condição inicial**:
      - **`zero_target_transport`:** utiliza **zero** dados do estudo-alvo (parte de `D0` de McKellar e prevê `D2, D5, D7` de De Micheli).
-     - **`d0_baseline_conditioned`:** condiciona apenas o estado basal não lesionado `D0` de De Micheli e prevê cegamente toda a resposta pós-lesão (`D2, D5, D7`), testando se conhecer a linha de base de um tecido de outra idade (4–7m vs. 20m) melhora a transferência mecanística.
+     - **`d0_baseline_conditioned`:** condiciona apenas o estado basal não lesionado `D0` de De Micheli e avalia retrospectivamente a resposta pós-lesão (`D2, D5, D7`), testando se conhecer a linha de base de um tecido de outra idade (4–7m vs. 20m) melhora a transferência mecanística.
 
 ---
 
-## 3. Suite de Comparação contra Baselines e Ablação Causal
+## 3. Suite de Comparação contra Baselines e Ablação Computacional
 
 Seguindo as recomendações metodológicas de benchmarking em biologia de sistemas (Ahlmann-Eltze et al., *Nature Methods* 2025), nenhum modelo mecanístico é avaliado no vácuo. Comparamos 7 modelos no mesmo conjunto de dados e na mesma normalização invariante (`denominator="total_library"`):
 

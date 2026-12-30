@@ -20,8 +20,8 @@ def embed_data(json_path: Path, html_path: Path, out_html_path: Path | None = No
     compact_json = compact_json.replace("</", "<\\/")
 
     html = html_path.read_text(encoding="utf-8")
-    if START_MARKER not in html or END_MARKER not in html:
-        raise ValueError(f"Markers not found in {html_path}")
+    if html.count(START_MARKER) != 1 or html.count(END_MARKER) != 1:
+        raise ValueError(f"Expected exactly one marker pair in {html_path}")
 
     prefix, rest = html.split(START_MARKER, 1)
     _, suffix = rest.split(END_MARKER, 1)

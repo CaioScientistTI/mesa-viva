@@ -195,7 +195,7 @@ MULTISCALE_LAYERS: list[BiologicalLayer] = [
         current_data_status="observed_longitudinal_two_independent_studies",
         epistemic_tier_in_v1=EpistemicTier.OBSERVED.value,
         bidirectional_couplings=[
-            "Única camada com 154.616 perfis celulares reais integrados na v1 (McKellar treino + De Micheli teste cego)",
+            "Camada com 154.616 perfis celulares agregados em 35 réplicas (McKellar treino + De Micheli avaliação retrospectiva); células não independentes",
             "Mionúcleos maduros e células mortas (Md, Nd) são invisíveis em scRNA-seq de célula inteira",
         ],
         verified_sources=[
@@ -257,7 +257,7 @@ VERIFIED_DATASETS: list[VerifiedDataset] = [
         cell_or_feature_scale="154.616 células pós-QC (35 réplicas biológicas em 2 estudos independentes)",
         license_or_access="CC-BY 4.0 (Open Access, incorporado na v1 com SHA-256)",
         integrated_in_v1=True,
-        role="Fonte empírica primária da Fatia v1 (treino McKellar + validação cega De Micheli + auditoria de 10 populações incluindo FAPs e EC).",
+        role="Fonte empírica primária da Fatia v1 (treino McKellar + avaliação externa retrospectiva De Micheli + auditoria de 10 populações incluindo FAPs e EC).",
         key_limitations="Termina em D7; mistura réplicas FACS/non-FACS em De Micheli; bug tipográfico Mo/M vs M0/M corrigido na Mesa Viva; calibração absoluta depende de 4 pontos de citometria (Martinez 2010).",
     ),
     VerifiedDataset(
@@ -283,7 +283,7 @@ VERIFIED_DATASETS: list[VerifiedDataset] = [
         cell_or_feature_scale="65.234 células no reprocessamento Seurat v5 (14 réplicas: 9 whole-muscle + 5 Calcein FACS)",
         license_or_access="Open Access / PMC",
         integrated_in_v1=True,
-        role="Coorte de validação externa CEGA na v1 (avaliada tanto em ALL n=14 quanto em NON-FACS n=9 para controlar viés de Calcein).",
+        role="Coorte de validação externa retrospectiva na v1 (avaliada tanto em ALL n=14 quanto em NON-FACS n=9 para controlar viés de Calcein).",
         key_limitations="Sem D1 nem D3.5; inclui 5 réplicas FACS que sub-representam MuSCs e macrófagos M2; sem D14-D28 nem histologia CSA pareada.",
     ),
     VerifiedDataset(
@@ -309,7 +309,7 @@ VERIFIED_DATASETS: list[VerifiedDataset] = [
         cell_or_feature_scale="Populações purificadas + validação funcional in vivo",
         license_or_access="GEO público (NCBI)",
         integrated_in_v1=False,
-        role="Base mecanística do acoplamento bidirecional Endotelial <-> MuSC (Apelin/OSM/Periostin) na v1; candidato da Fatia v2 para observação de CSA sob perturbação.",
+        role="Evidência da literatura para hipótese de acoplamento bidirecional Endotelial <-> MuSC (Apelin/OSM/Periostin) na v1; candidato da Fatia v2 para observação de CSA sob perturbação.",
         key_limitations="Transcriptômica bulk de populações sorted (não mede proporções celulares totais diretamente; exige modelo de observação dedicado).",
     ),
     VerifiedDataset(

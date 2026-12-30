@@ -1,0 +1,18 @@
+.niche-shell{background:#0b1723;color:#e5f4f3;border-radius:18px;padding:clamp(16px,2.5vw,32px);font:15px/1.5 system-ui,sans-serif}
+.niche-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.niche-head h2{font-size:clamp(24px,3vw,36px);color:#f0faf8;margin:0 0 6px}.niche-head p{color:#aabdc8;margin:0 0 16px}
+.niche-notice{background:#30291e;color:#f7db9d;border:1px solid #735a35;border-radius:10px;padding:12px 16px;margin:10px 0 18px}
+.niche-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:18px}
+.niche-scene,.niche-panel{border:1px solid #304455;border-radius:13px;background:#102131;padding:16px;min-width:0}
+#niche-canvas{display:block;width:100%;height:clamp(290px,49vw,490px);background:#0a1623;border-radius:10px;touch-action:none;cursor:grab}
+#niche-canvas:focus-visible,.niche-button:focus-visible,.niche-panel select:focus-visible{outline:3px solid #67e5ce;outline-offset:3px}
+.niche-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.niche-button{font:inherit;color:#e1f5f2;background:#192f41;border:1px solid #547080;border-radius:8px;padding:8px 13px;cursor:pointer}
+.niche-button:hover{background:#28495a}.niche-accent{margin-top:16px;background:#0c504b;border-color:#53cdb4;width:100%}
+.niche-panel label{display:block;color:#b4cbd7;margin:10px 0 5px;font-size:13px}
+.niche-panel select{width:100%;padding:9px;background:#0c1925;color:#edf7f5;border:1px solid #526b7b;border-radius:8px}
+.niche-muted{color:#b0c2ce;font-size:13px;margin:12px 0}
+#niche-observation{border-top:1px solid #304455;margin-top:20px;padding-top:12px}
+#niche-observation strong{color:#6dedcf;font-size:29px;display:block;line-height:1.3}
+#niche-observation p{margin:8px 0 14px}
+#niche-source{color:#8ce9d7;overflow-wrap:anywhere}
+@media(max-width:850px){.niche-layout{grid-template-columns:1fr}}
