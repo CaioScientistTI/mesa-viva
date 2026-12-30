@@ -110,7 +110,7 @@ def run_full_experiment(
     n_prcc: int = 180,
     seed: int = 20261230,
 ) -> dict[str, Any]:
-    """Execute full reproducible audit, calibration, ablation, blind validation, and PRCC."""
+    """Execute full reproducible audit, calibration, ablation, retrospective external evaluation, and PRCC."""
     t_start = time.perf_counter()
 
     # 1. Audited raw ingestion
@@ -204,7 +204,7 @@ def run_full_experiment(
         "integrator_converged": max_conv_rel_diff < 1e-3,
     }
 
-    # 4. Blind evaluation suite (post-injury days t > 0)
+    # 4. Retrospective external evaluation suite (post-injury days t > 0)
     validation_records: list[dict[str, Any]] = []
 
     def eval_and_record(

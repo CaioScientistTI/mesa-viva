@@ -6,26 +6,26 @@
 
 ## 1. Síntese Honesta dos Resultados Empíricos da Fatia v1.0
 
-Todos os números abaixo provêm diretamente de [`data/processed/fact_validation_metrics.csv`](../data/processed/fact_validation_metrics.csv), [`fact_parameter_identifiability.csv`](../data/processed/fact_parameter_identifiability.csv) e [`fact_sensitivity_prcc.csv`](../data/processed/fact_sensitivity_prcc.csv) (semente fixa `20261230`, treino exclusivo em McKellar `n=21`, teste cego em De Micheli `n=14` / `n=9`).
+Todos os números abaixo provêm diretamente de [`data/processed/fact_validation_metrics.csv`](../data/processed/fact_validation_metrics.csv), [`fact_parameter_identifiability.csv`](../data/processed/fact_parameter_identifiability.csv) e [`fact_sensitivity_prcc.csv`](../data/processed/fact_sensitivity_prcc.csv) (semente fixa `20261230`, treino exclusivo em McKellar `n=21`, avaliação externa retrospectiva em De Micheli `n=14` / `n=9`).
 
-### O que a Fatia v1.0 comprovou com evidência quantitativa fora da amostra
-1. **Superioridade consistente sobre baselines não mecanísticos em validação cega:**
+### O que a Fatia v1.0 descreveu na avaliação quantitativa externa retrospectiva
+1. **Comparação com baselines não mecanísticos em avaliação externa retrospectiva:**
    - Em **`blind_demicheli_non_facs` (`zero_target_transport`, 10 populações)**:
      - `Mesa Viva Bidirecional 12-est.` atingiu **NMAE = `0.3359`** (**+44,5% de skill vs. Null D0** e **−14,7% de erro vs. Interpolação Empírica `0.3938`**), **Log-RMSE = `0.8918`**, **Simplex L1 = `0.3849`** (livre da escala Martinez 2010, −15,3% vs. Interpolação `0.4543`), **Simplex JS = `0.0525`** e **Spearman ρ = `0.8902`**.
    - Em **`blind_demicheli_all` (`d0_baseline_conditioned`, 10 populações)**:
      - `Mesa Viva Bidirecional 12-est.` atingiu **NMAE = `0.2018`** (**+53,5% de skill vs. Null D0** e **−25,5% vs. Interpolação Empírica `0.2709`**), **Simplex L1 = `0.3119`**, **JS = `0.0334`** e **Spearman ρ = `0.9253`**.
-2. **Desbloqueio preditivo de >40% das células reais do nicho (`FAP_stem`, `FAP_remod`, `EC`):**
+2. **Desbloqueio preditivo de ~37% dos perfis celulares agregados do nicho (57.154/154.616) (`FAP_stem`, `FAP_remod`, `EC`):**
    - Totalmente ausentes em Al-Ghazawi et al. (2025), as 3 populações estromais/vasculares atingiram fora da amostra **Spearman ρ = `0.8500–0.9500`** e **Simplex JS = `0.0176–0.0207`** (vs. `0.0330–0.0593` da interpolação empírica), com **NMAE = `0.2908`** em `ALL (D0-cond.)` e **`0.5490`** em `NON-FACS (zero-target)`.
 3. **Ganho em `shared_7_immune_myogenic` frente ao publicado e correção da homeostase:**
    - Em `blind_demicheli_non_facs` (`zero_target_transport`), a ODE 12-estados reduziu o **Log-RMSE** de `1.6426` (Al-Ghazawi Publicado) para **`0.9622`** e elevou a **cobertura empírica de 90%** de `14,3%` (9-est. Refit) para **`52,4%`**.
    - Em tecido saudável (`Md = 0`, 28 dias), a ODE publicada de Al-Ghazawi perde **`42,87 células/mm³`**, enquanto a Mesa Viva 12-estados preserva equilíbrio exato (**`drift = 0,0`**).
 4. **Hipótese discriminante gerada pela PRCC:**
-   - Na ODE bidirecional, a taxa de proliferação de células satélites (`cASCpro`) emerge como o **driver #1 da recuperação endotelial no Dia 7 (`EC_D7_vascular`, PRCC = `+0.84`, p = `1.6e-42`)**, ao passo que em modelos unidirecionais seu efeito sobre `EC` é rigorosamente zero — definindo um experimento de bancada falsificável imediato.
+   - Na ODE bidirecional, a taxa de proliferação de células satélites (`cASCpro`) emerge como o **parâmetro com maior associação de sensibilidade à recuperação endotelial no modelo no Dia 7 (`EC_D7_vascular`, PRCC = `+0.84`, p = `1.6e-42`)**, ao passo que em modelos unidirecionais seu efeito sobre `EC` é rigorosamente zero — definindo um experimento de bancada falsificável imediato.
 
 ### O que a Fatia v1.0 revelou honestamente como limite (sem mascarar falhas)
 1. **Colinearidade observacional entre `Bidirecional` vs. `Ablação Unidirecional` em D0–D7:**
    - Nos dados observacionais não perturbados, o ganho incremental da versão bidirecional sobre a ablação é pequeno e misto entre regimes (`0.3359 vs 0.3375` em `non_facs zero-target`; `0.2018 vs 0.2067` em `all D0-cond.`; `0.3736 vs 0.3613` em `non_facs D0-cond.`).
-   - **Diagnóstico causal (Identificabilidade):** Todos os **4 parâmetros bidirecionais (`cMFAP` CV `0.71`, `wFAPmyo` CV `0.87`, `wECmyo` CV `1.76`, `cECangMyo` CV `1.10`)** mais `cM1Nd`, `cFAPclr` e `cECangM2` são **fracamente identificáveis** apenas a partir de séries temporais não perturbadas (enquanto 14 taxas centrais são fortemente identificáveis, `CV = 0.09–0.30`). *Conclusão científica:* dados observacionais D0–D7 não bastam para separar univocamente feedback unidirecional de bidirecional — exigem dados de perturbação causal.
+   - **Diagnóstico de identificabilidade prática (não causal):** Todos os **4 parâmetros bidirecionais (`cMFAP` CV `0.71`, `wFAPmyo` CV `0.87`, `wECmyo` CV `1.76`, `cECangMyo` CV `1.10`)** mais `cM1Nd`, `cFAPclr` e `cECangM2` são **fracamente identificáveis** apenas a partir de séries temporais não perturbadas (enquanto 14 taxas centrais são fortemente identificáveis, `CV = 0.09–0.30`). *Conclusão científica:* dados observacionais D0–D7 não bastam para separar univocamente feedback unidirecional de bidirecional — exigem dados de perturbação causal.
 2. **Subcobertura dos intervalos preditivos de 90% (`36,7%–52,4%` em De Micheli):**
    - O bootstrap por réplica biológica captura a variância intra-estudo de fêmeas idosas (McKellar, 20m), mas **não** captura o deslocamento de domínio inter-coorte (idade 20m → 4–7m, lote de laboratório e erro de ancoragem Martinez 2010).
 
@@ -62,12 +62,12 @@ Todos os números abaixo provêm diretamente de [`data/processed/fact_validation
 
 | Critério Científico / Técnico | Estado Anterior (Blueprint v0.4) | Estado Atual (`Mesa Viva v1.0` no GitHub) |
 |---|---|---|
-| **Código-fonte executável** | Inexistente (0 linhas de código; repositório inexistente) | Pacote Python instalável (`mesa-viva`), CLI auditável, 17 testes automatizados e CI no GitHub Actions |
-| **Origem dos dados** | 100% parâmetros sintéticos; nenhuma tabela experimental ingerida | **154.616 células reais** (McKellar 2021 + De Micheli 2020) verificadas por SHA-256 imutável |
+| **Código-fonte executável** | Inexistente (0 linhas de código; repositório inexistente) | Pacote Python instalável (`mesa-viva`), CLI auditável, 24 testes Python automatizados e 1 contrato JavaScript e CI no GitHub Actions |
+| **Origem dos dados** | 100% parâmetros sintéticos; nenhuma tabela experimental ingerida | **154.616 células agregadas, 35 réplicas biológicas** (McKellar 2021 + De Micheli 2020); hash verifica integridade, não autenticidade |
 | **Auditoria forense da literatura** | Nenhuma verificação de integridade dos scripts publicados | **2 bugs reais descobertos e corrigidos** em `S1_Code.py` (`Mo/M` 59 cél. + colisão `D0_FACS_01/02`) + eliminação do viés de subconjunto |
-| **Escopo biológico modelado** | Apenas 7 estados imune+MuSC citados (descartando >40% do tecido) | **12 estados (10 observáveis)** incluindo `FAP_stem`, `FAP_remod` e `EC` + ontologia formal das 9 escalas |
+| **Escopo biológico modelado** | Apenas 7 estados imune+MuSC citados (descartando ~37% dos perfis agregados (57.154/154.616)) | **12 estados (10 observáveis)** incluindo `FAP_stem`, `FAP_remod` e `EC` + ontologia formal das 9 escalas |
 | **Homeostase em músculo saudável (`Md=0`)** | Não verificada (ODE publicada perde `42,87 cél/mm³` em 28d) | **Equilíbrio exato verificado em CI (`drift = 0,0` em 28 dias)** |
-| **Prevenção de vazamento & Baselines** | Sem divisão treino/teste e sem baselines | Separação estrita McKellar → De Micheli (`ALL` e `NON-FACS`), 2 regimes D0, 3 baselines + ablação causal |
+| **Prevenção de vazamento & Baselines** | Sem divisão treino/teste e sem baselines | Separação estrita McKellar → De Micheli (`ALL` e `NON-FACS`), 2 regimes D0, 3 baselines + ablação computacional |
 | **Separação de escala (Martinez 2010)** | Não tratada | Avaliação dual obrigatória: `NMAE`/`Log-RMSE` (derivado) + `Simplex L1`/`JS` (100% livre de escala) |
 | **Incerteza & Identificabilidade** | Nenhuma | Bootstrap por réplica biológica (bandas 50%/90%), cobertura empírica auditada, CV de identificabilidade dos 27 parâmetros e LHS-PRCC (180 amostras) |
 | **Honestidade sobre limites (D8–D28, CSA, fibrose)** | Simulava 28 dias, CSA, fibrose e intervenções sintéticas sem aviso | **Bloqueio explícito de D8–D28/CSA/fibrose**, 5 badges epistemológicos em todos os CSVs/UI e banner permanente na Aba 4 (*Modo Hipótese In Silico*) |

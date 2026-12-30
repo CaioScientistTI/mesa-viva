@@ -60,15 +60,15 @@ Ao inspecionar diretamente os arquivos abertos CC-BY 4.0 de Al-Ghazawi et al. (2
    - A Mesa Viva corrige integralmente o parser preservando cada identificador completo de réplica e valida em CI que toda réplica soma `1.000000` no simplex.
 
 3. **Artefato estatístico #3 — viés de renormalização por subconjunto (`subset` vs `total_library`):**
-   - Descartar >40% das células do tecido (FAPs, Endoteliais, etc.) antes de calcular proporções por réplica cria instabilidade severa quando uma réplica possui poucas células imunes/miogênicas (ex.: no Dia 7 de De Micheli non-FACS, a estimativa de `QSC` dobra artificialmente de `1.894,6` para `4.067,2 células/mm³` ao renormalizar apenas sobre 7 estados).
+   - Descartar ~37% dos perfis celulares agregados (57.154/154.616) (FAPs, Endoteliais, etc.) antes de calcular proporções por réplica cria instabilidade severa quando uma réplica possui poucas células imunes/miogênicas (ex.: no Dia 7 de De Micheli non-FACS, a estimativa de `QSC` dobra artificialmente de `1.894,6` para `4.067,2 células/mm³` ao renormalizar apenas sobre 7 estados).
    - Adotar o denominador da **biblioteca total sequenciada por réplica (`denominator="total_library"`)** reflete a verdadeira composição tecidual e garante **invariância matemática exata** entre benchmarks de 7 estados e de 10 estados.
 
 4. **Fatores de confusão ocultos entre coortes (Idade e Calcein FACS):**
    - Todas as 21 réplicas do subset longitudinal de McKellar são fêmeas **idosas (20 meses)** (`Old_D0_A`..`Old_D7_C`).
    - Das 14 réplicas de De Micheli (adultas de 4–7 meses), **5 réplicas** (`D0_FACS_01`, `D0_FACS_02`, `D2_FACS`, `D5_FACS`, `D7_FACS`) sofreram *sorting* de viabilidade por Calcein FACS — que os próprios autores (De Micheli et al., 2020, Fig. S2) provaram depletar MuSCs e macrófagos M2.
-   - A Mesa Viva estratifica obrigatoriamente a validação cega em **`ALL (n=14)`** e **`NON-FACS (n=9)`**.
+   - A Mesa Viva estratifica obrigatoriamente a avaliação externa retrospectiva em **`ALL (n=14)`** e **`NON-FACS (n=9)`**.
 
-5. **Mais de 40% das células do nicho regenerativo foram descartadas apesar de estarem presentes nos dados brutos:**
+5. **Cerca de 37% dos perfis celulares agregados do nicho regenerativo (57.154/154.616) foram descartadas apesar de estarem presentes nos dados brutos:**
    - As planilhas `A` e `B` já contêm séries longitudinais densas e consistentes de `FAPs (Stem)` (1.029 McK / 4.847 DeM), `FAPs (Pro-remodeling)` (12.148 McK / 14.271 DeM) e `Endothelial` (15.012 McK / 9.847 DeM).
    - Ambos os estudos reproduzem independentemente o mesmo padrão biológico: queda abrupta (~95%) de `FAP_stem` em D1–D2, expansão de 6–10× de `FAP_remod` até D5–D7 e perda transitória de `EC` seguida de recuperação angiogênica.
 
@@ -78,7 +78,7 @@ Ao inspecionar diretamente os arquivos abertos CC-BY 4.0 de Al-Ghazawi et al. (2
 
 A arquitetura anterior não existia como código e misturava simulações sintéticas com promessas clínicas sem lastro. O primeiro incremento de maior valor científico e técnico escolhido para a **Fatia v1.0** é:
 
-1. Construir um pipeline Python 100% reproduzível e auditado por SHA-256 sobre os **154.616 perfis celulares reais** (McKellar + De Micheli), corrigindo os dois bugs forenses e expondo tanto a escala proporcional pura (`observed`) quanto a escala calibrada (`derived`).
+1. Construir um pipeline Python reproduzível sob ambiente e dependências registrados e auditado por SHA-256 sobre os **154.616 perfis celulares agregados, N = 35 réplicas biológicas** (21 McKellar + 14 De Micheli; células não independentes e dados resumidos por dia), corrigindo os dois bugs forenses e expondo tanto a escala proporcional pura (`observed`) quanto a escala calibrada (`derived`).
 2. Estender a ODE unidirecional de 9 estados para a **ODE Multiescalar Bidirecional de 12 estados da Mesa Viva**, reincorporando `FAP_stem`, `FAP_remod` e `EC`, impondo equilíbrio homeostático exato em músculo saudável (`||dy/dt|| = 0`) e incluindo um modo explícito de **ablação** (`bidirectional=False`) para testar objetivamente a hipótese central do usuário.
-3. Submeter todos os modelos a **validação cega externa sem vazamento** (treino estrito em McKellar → teste cego em De Micheli `ALL` e `NON-FACS`), contra baselines não mecanísticos (Null D0, Tendência Log-Quadrática e Interpolação Empírica), com bootstrap por réplica biológica, identificabilidade prática e sensibilidade global LHS-PRCC.
+3. Submeter todos os modelos a **validação externa retrospectiva sem ajuste na coorte alvo** (treino estrito em McKellar → avaliação em De Micheli `ALL` e `NON-FACS`), contra baselines não mecanísticos (Null D0, Tendência Log-Quadrática e Interpolação Empírica), com bootstrap por réplica biológica, identificabilidade prática e sensibilidade global LHS-PRCC.
 4. Entregar uma bancada científica interativa (`web/index.html`) com separação visual rígida entre os 5 níveis epistemológicos e recusa explícita de previsões fora do horizonte observado (D8–D28 / CSA / fibrose histológica).

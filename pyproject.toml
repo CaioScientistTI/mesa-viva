@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mesa-viva"
 version = "1.0.0"
-description = "Auditable multiscale computational platform for skeletal muscle regeneration modeling, calibrated on longitudinal scRNA-seq with blind cross-study validation and uncertainty quantification."
+description = "Auditable multiscale computational prototype for skeletal muscle regeneration modeling, calibrated on longitudinal scRNA-seq with retrospective external cross-study evaluation and uncertainty assessment."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
