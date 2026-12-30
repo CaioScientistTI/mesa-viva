@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 Caio Andrade Adão Farias
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+DATA ATTRIBUTION NOTICE:
+The raw empirical single-cell count table in `data/raw/S1_Data_AlGhazawi2025.xlsx`
+is redistributed unchanged under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0) from Al-Ghazawi et al. (2025), PLOS Computational Biology
+21(10): e1013575 (DOI: 10.1371/journal.pcbi.1013575), derived from McKellar et al.
+(2021, Commun Biol 4:1280, DOI: 10.1038/s42003-021-02810-x, Dryad:
+10.5061/dryad.t4b8gtj34) and De Micheli et al. (2020, Cell Rep 30(10):3583-3595,
+DOI: 10.1016/j.celrep.2020.02.067).

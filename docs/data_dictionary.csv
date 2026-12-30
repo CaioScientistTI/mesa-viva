@@ -1,0 +1,41 @@
+table_name,column_name,data_type,epistemic_tier,unit_or_domain,description
+dim_dataset.csv,dataset_id,string,observed,identifier,Chave primária do estudo verificado na literatura.
+dim_dataset.csv,citation,string,observed,text,Citação bibliográfica verificada do estudo primário.
+dim_dataset.csv,doi_or_accession,string,observed,identifier,DOI, PMCID, GEO ou Dryad verificado individualmente.
+dim_dataset.csv,integrated_in_v1,boolean,observed,true/false,Indica se o dataset está fisicamente integrado e processado na Fatia v1.
+dim_biological_layer.csv,layer_id,string,observed,L1..L9,Chave da camada na arquitetura multiescalar de 9 escalas.
+dim_biological_layer.csv,epistemic_tier_in_v1,string,observed,observed|derived|inferred|predicted|hypothesis,Estatuto epistemológico real da camada na v1 (sem inflação).
+dim_biological_layer.csv,missing_for_full_prediction,string,observed,text,Lacuna experimental explícita que impede previsão causal completa hoje.
+dim_regulatory_edges.csv,edge_id,string,observed,E01..E14,Chave da aresta regulatória no grafo intercelular/multiescalar.
+dim_regulatory_edges.csv,modeled_in_ode_v1,boolean,observed,true/false,Indica se a interação está equacionada na ODE 12-estados v1 ou documentada como hipótese futura.
+dim_regulatory_edges.csv,epistemic_tier,string,observed,inferred|hypothesis,Estatuto epistemológico da aresta na v1.
+fact_observed_replicates.csv,cohort,string,observed,mckellar_train|demicheli_blind_test,Coorte experimental (separação rígida treino vs teste cego).
+fact_observed_replicates.csv,day,float,observed,days_post_injury,Dia pós-lesão por notexina (D0 a D7).
+fact_observed_replicates.csv,replicate,string,observed,sample_id,Identificador da réplica biológica preservado sem colisão de nomes.
+fact_observed_replicates.csv,is_facs,boolean,observed,true/false,Indica se a réplica passou por sorting Calcein FACS (viés documentado em De Micheli Fig. S2).
+fact_observed_replicates.csv,state,string,observed,STATES_10,População celular harmonizada (N, M, M1, M2, QSC, ASC, Mc, FAP_stem, FAP_remod, EC).
+fact_observed_replicates.csv,count,integer,observed,cells,Contagem bruta observada de células pós-QC (com recuperação de 59 células Mo/M Monocytes).
+fact_observed_replicates.csv,proportion,float,observed,[0,1],Proporção relativa ao total sequenciado da réplica (invariante entre modelos 7 e 10 estados).
+fact_observed_replicates.csv,proportion_subset,float,observed,[0,1],Proporção restrita ao subconjunto de estados modelados (soma exatamente 1.0 por réplica).
+fact_observed_summary.csv,prop_mean,float,observed,[0,1],Média aritmética da proporção entre réplicas biológicas no dia.
+fact_observed_summary.csv,target_mean,float,derived,cells/mm3,Abundância absoluta derivada pela ancoragem de fluxo Martinez et al. (2010) em M+M1+M2.
+fact_observed_summary.csv,scale_factor,float,derived,cells/mm3,Fator diário de conversão proporção -> células/mm3.
+fact_observed_summary.csv,scale_epistemic_tier,string,derived,derived,Marca explicitamente que target_mean depende da suposição externa de Martinez (2010).
+fact_validation_metrics.csv,split,string,predicted,train_mckellar|blind_demicheli_all|blind_demicheli_non_facs,Partição avaliada (treino vs teste externo cego com/sem FACS).
+fact_validation_metrics.csv,regime,string,predicted,train_in_sample|zero_target_transport|d0_baseline_conditioned,Regime de condição inicial (transporte puro D0-treino vs condicionado em D0-teste).
+fact_validation_metrics.csv,benchmark_space,string,predicted,shared_7_immune_myogenic|full_10_multiscale_niche|niche_3_fap_endothelial,Subespaço de estados avaliado.
+fact_validation_metrics.csv,model_id,string,predicted,model_name,Modelo ou baseline (null_d0, log_quadratic, empirical_interp, Al-Ghazawi, ablação, bidirecional).
+fact_validation_metrics.csv,mean_nmae,float,predicted,>=0,Erro absoluto médio normalizado pela escala do conjunto de treino (McKellar max).
+fact_validation_metrics.csv,mean_log_rmse,float,predicted,>=0,RMSE em escala log1p (evita que populações raras como MuSCs sejam ignoradas).
+fact_validation_metrics.csv,compositional_l1_mean,float,predicted,[0,2],Distância L1 no simplex (100% invariante à escala Martinez 2010).
+fact_validation_metrics.csv,compositional_js_mean,float,predicted,[0,1],Divergência de Jensen-Shannon base 2 no simplex (invariante à escala Martinez 2010).
+fact_validation_metrics.csv,empirical_coverage_90,float,predicted,[0,1],Fração dos pontos reais coberta pelo intervalo preditivo bootstrap [p05, p95].
+fact_validation_metrics.csv,skill_vs_null_nmae,float,predicted,(-inf,1],Skill score 1 - NMAE_modelo/NMAE_null (>0 supera baseline constante de D0).
+fact_parameter_identifiability.csv,parameter,string,inferred,param_name,Nome do parâmetro cinético ou de acoplamento bidirecional.
+fact_parameter_identifiability.csv,boot_cv,float,inferred,>=0,Coeficiente de variação entre reamostragens bootstrap de réplicas biológicas.
+fact_parameter_identifiability.csv,identifiability_status,string,inferred,identifiable|moderately_identifiable|weakly_identifiable|fixed_by_ablation,Classificação prática de identificabilidade (honesta sobre degenerescência paramétrica).
+fact_sensitivity_prcc.csv,endpoint,string,inferred,endpoint_id,Desfecho dinâmico avaliado (ASC D3.5, QSC D7, Mc D5, FAP_remod D7, EC D7, M2 D5).
+fact_sensitivity_prcc.csv,prcc,float,inferred,[-1,1],Coeficiente de correlação parcial de postos via Latin Hypercube Sampling (±30%).
+fact_predictions_trajectory.csv,model_trajectory_id,string,predicted,model_key,Identificador da trajetória contínua (D0.0 a D7.0 passo 0.1d).
+fact_predictions_trajectory.csv,p05_cells_mm3,float,predicted,cells/mm3,Percentil 5% bootstrap (limite inferior do intervalo preditivo de 90%).
+fact_predictions_trajectory.csv,p95_cells_mm3,float,predicted,cells/mm3,Percentil 95% bootstrap (limite superior do intervalo preditivo de 90%).

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-30T16:53:36.789498+00:00",
+  "mesa_viva_version": "1.0.0",
+  "seed": 20261230,
+  "n_boot": 24,
+  "n_prcc": 180,
+  "raw_input_sha256": "e97033572083b2a81005e871c3d7851c6c19286d16cbb95951406cc5dd6b8d62",
+  "raw_input_verified": true,
+  "invariants_passed": {
+    "mesa_viva_homeostasis_28d": true,
+    "integrator_convergence": true
+  },
+  "epistemic_boundaries": {
+    "observed": "Single-cell counts and simplex proportions from McKellar (2021) and De Micheli (2020) via Al-Ghazawi (2025) CC-BY-4.0 S1 Data.",
+    "derived": "Absolute abundances (cells/mm3) anchored to Martinez (2010) total monocyte/macrophage flow cytometry (linearly interpolated on D2/D5).",
+    "inferred": "Calibrated ODE kinetic rates, bootstrap identifiability CVs, and LHS-PRCC global sensitivities fitted strictly on McKellar.",
+    "predicted": "Out-of-sample trajectories and 90% predictive intervals evaluated blindly on De Micheli (ALL n=14 and NON-FACS n=9).",
+    "hypothesis": "Unmeasured post-D7 trajectories (D8-D28), CSA, histological collagen cross-linking, mechanical stiffness, chromatin ATAC, ncRNA, proteomics, and therapeutic dose/efficacy — explicitly NOT claimed as validated predictions."
+  },
+  "artifacts_sha256": {
+    "dim_dataset.csv": "d10bc832028039d732f148bc4ce76cc1fea0081d059186ebe5e107d89e3c76ed",
+    "dim_biological_layer.csv": "d94662f0af996dc873661bd7ef1968bed1f95afc70750508879c26c6a3117200",
+    "dim_regulatory_edges.csv": "545c5e8170f5d488fd0b4af3db0cf04447f375c3ed3cf2d80307e1d12f2c89f9",
+    "fact_observed_replicates.csv": "b8454268c21584a060ec8752efccba701b563d17479aca2ab6b05ac9e3963452",
+    "fact_observed_summary.csv": "26bfb9b7bc9a2675949c95a4ae43c1e0b57e2a68c0410effb0269c986bb5a595",
+    "fact_validation_metrics.csv": "995ba5fc1020f178748fbe5eb28940de66a5bf10f2f4c081b5f5a78142ca0564",
+    "fact_validation_per_state.csv": "0a36377abfdef599fe67e09ac28ff7c204c392103e1b3a64c3830ae90cd44dbe",
+    "fact_parameter_identifiability.csv": "f894e758497be0cbb561a722e4f3dd4ed71407b7d5e1b2916410d167a1962352",
+    "fact_sensitivity_prcc.csv": "ecea18e15399e3f0a9b5b4c9a1124608d13ab8b2dc6674d0e02930a0ad95b8d3",
+    "fact_predictions_trajectory.csv": "43f3e03997a2e4086ddf72f5dbf0eab45a78baabac2ad06e417415afc4067ca1",
+    "mesa_viva_workbench_data.json": "980229f76b875857f75b1e85a67a28ce35ba5d166acae592c08375de32669bd3"
+  }
+}
