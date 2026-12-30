@@ -6,9 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from mesa_viva.data.ingestion import load_raw_datasets
-from mesa_viva.export.bundle import export_experiment_bundle
-from mesa_viva.validation.pipeline import run_full_experiment
+from mesa_viva.models.saturable import Parameters, experiment
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,14 +26,32 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--n-prcc", type=int, default=180)
     p_run.add_argument("--seed", type=int, default=20261230)
 
+    p_sat = sub.add_parser("saturable", help="Modelo saturável didático, não calibrado")
+    p_sat.add_argument("--signal", type=float, default=0.7)
+    p_sat.add_argument("--k", type=float, default=0.5)
+    p_sat.add_argument("--amax", type=float, default=100.0)
+
     args = parser.parse_args(argv)
 
+    if args.command == "saturable":
+        try:
+            result = experiment(args.signal, Parameters(k=args.k, amax=args.amax))
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        return 0
+
     if args.command == "audit":
+        from mesa_viva.data.ingestion import load_raw_datasets
+
         _, _, audit = load_raw_datasets(args.raw, verify_checksum=True, fix_mom_monocytes_typo=True)
         print(json.dumps(audit.__dict__, indent=2))
         return 0
 
     if args.command == "run":
+        from mesa_viva.export.bundle import export_experiment_bundle
+        from mesa_viva.validation.pipeline import run_full_experiment
+
         result = run_full_experiment(
             args.raw, n_boot=args.n_boot, n_prcc=args.n_prcc, seed=args.seed
         )
