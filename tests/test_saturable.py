@@ -1,6 +1,7 @@
 """Invariantes matemáticos, contrato de proveniência e interface de execução."""
 
 import io
+import itertools
 import json
 import math
 import unittest
@@ -21,9 +22,9 @@ class SaturableTests(unittest.TestCase):
 
     def test_monotonicity_and_decreasing_gains(self):
         values = [response(i / 100) for i in range(101)]
-        gains = [b - a for a, b in zip(values, values[1:])]
+        gains = [b - a for a, b in itertools.pairwise(values)]
         self.assertTrue(all(g > 0 for g in gains))
-        self.assertTrue(all(a > b for a, b in zip(gains, gains[1:])))
+        self.assertTrue(all(a > b for a, b in itertools.pairwise(gains)))
 
     def test_parameter_sensitivity(self):
         self.assertLess(response(0.7, Parameters(k=1)), response(0.7))

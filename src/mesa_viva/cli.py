@@ -31,6 +31,14 @@ def main(argv: list[str] | None = None) -> int:
     p_sat.add_argument("--k", type=float, default=0.5)
     p_sat.add_argument("--amax", type=float, default=100.0)
 
+    p_srv = sub.add_parser(
+        "serve",
+        help="Servir a bancada visual web/ conectada ao motor Python local (sem duplicar equações em JS)",
+    )
+    p_srv.add_argument("--host", type=str, default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8765)
+    p_srv.add_argument("--web-dir", type=Path, default=None)
+
     args = parser.parse_args(argv)
 
     if args.command == "saturable":
@@ -39,6 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        return 0
+
+    if args.command == "serve":
+        from mesa_viva.server import run_server
+
+        run_server(host=args.host, port=args.port, web_dir=args.web_dir)
         return 0
 
     if args.command == "audit":
